@@ -11,21 +11,24 @@ const Cart = () => {
   useEffect(() => {
     const tempData = [];
 
-    for (const itemId in cartItem) {
-      for (const size in cartItem[itemId]) {
-        const quantity = cartItem[itemId][size];
-        if (quantity > 0) {
-          tempData.push({
-            _id: itemId,
-            size: size,
-            quantity: quantity,
-          });
+    if(products.length>0){
+      for (const itemId in cartItem) {
+        for (const size in cartItem[itemId]) {
+          const quantity = cartItem[itemId][size];
+          if (quantity > 0) {
+            tempData.push({
+              _id: itemId,
+              size: size,
+              quantity: quantity,
+            });
+          }
         }
       }
-    }
 
-    setCartData(tempData);
-  }, [cartItem]);
+      setCartData(tempData);
+
+    }
+  }, [cartItem,products]);
 
   return (
     <div className='border-t pt-14'>
